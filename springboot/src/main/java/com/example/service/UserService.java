@@ -3,6 +3,7 @@ import cn.hutool.core.util.ObjectUtil;
 import com.example.common.Constants;
 import com.example.common.enums.ResultCodeEnum;
 import com.example.common.enums.RoleEnum;
+import com.example.entity.Admin;
 import com.example.entity.User;
 import com.example.exception.CustomException;
 import com.example.mapper.UserMapper;
@@ -44,5 +45,9 @@ public class UserService {
         for(Integer id : ids){
             this.deleteById(id);
         }
+    }
+
+    public void updateById(Integer id) {
+        userMapper.updateById(id);
     }
 }

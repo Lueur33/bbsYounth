@@ -38,4 +38,13 @@ public class UserController {
         userService.deleteBatch(ids);
         return Result.success();
     }
+    /**
+     * 修改
+     */
+    @PutMapping("/update")
+    public Result updateById(@RequestBody Admin admin) {
+        userService.updateById(admin);
+        return Result.success();
+    }
+
 }
