@@ -42,8 +42,8 @@ public class UserController {
      * 修改
      */
     @PutMapping("/update")
-    public Result updateById(@RequestBody Admin admin) {
-        userService.updateById(admin);
+    public Result updateById(@RequestBody Integer id) {
+        userService.updateById(id);
         return Result.success();
     }
 
