@@ -47,7 +47,7 @@ public class UserService {
         }
     }
 
-    public void updateById(Integer id) {
-        userMapper.updateById(id);
+    public void updateById(User user) {
+        userMapper.updateById(user);
     }
 }
