@@ -42,6 +42,8 @@
             <template slot="title">
               <i class="el-icon-menu"></i><span>信息管理</span>
             </template>
+            <el-menu-item index="/category">论坛板块</el-menu-item>
+            <el-menu-item index="/blog">博客信息</el-menu-item>
             <el-menu-item index="/notice">公告信息</el-menu-item>
           </el-submenu>
 
