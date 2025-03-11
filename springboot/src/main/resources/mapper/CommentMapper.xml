@@ -27,6 +27,7 @@
         where id = #{id}
     </select>
 
+
     <delete id="deleteById">
         delete from comment
         where  id = #{id}
