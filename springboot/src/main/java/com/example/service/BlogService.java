@@ -4,6 +4,8 @@ import cn.hutool.core.date.DateUtil;
 import cn.hutool.core.util.ObjectUtil;
 import cn.hutool.json.JSONArray;
 import cn.hutool.json.JSONUtil;
+import com.example.common.enums.CollectModuleEnum;
+import com.example.common.enums.LikesModuleEnum;
 import com.example.common.enums.RoleEnum;
 import com.example.entity.*;
 import com.example.mapper.BlogMapper;
@@ -31,6 +33,12 @@ public class BlogService {
 
     @Resource
     UserService userService;
+
+    @Resource
+    LikesService likesService;
+
+    @Resource
+    CollectService collectService;
     /**
      * 新增
      */
@@ -73,7 +81,18 @@ public class BlogService {
         Blog blog=blogMapper.selectById(id);
         User user=userService.selectById(blog.getUserId());
         blog.setUser(user);//设置作者信息
+        //查询当前点赞信息
+        int likesCount=likesService.selectByFidAndModule(id, LikesModuleEnum.BLOG.getValue());
+        blog.setLikesCount(likesCount);
+        Likes userLikes=likesService.selectUserLikes(id,LikesModuleEnum.BLOG.getValue());
+        blog.setUserLike(userLikes != null);
+        //查询当前收藏信息
+        int collectCount=collectService.selectByFidAndModule(id, CollectModuleEnum.BLOG.getValue());
+        blog.setCollectCount(collectCount);
+        Collect userCollect=collectService.selectUserCollect(id,CollectModuleEnum.BLOG.getValue());
+        blog.setUserCollect(userCollect != null);
         return blog;
+
     }
 
     /**
@@ -89,6 +108,10 @@ public class BlogService {
     public PageInfo<Blog> selectPage(Blog blog, Integer pageNum, Integer pageSize) {
         PageHelper.startPage(pageNum, pageSize);
         List<Blog> list = blogMapper.selectAll(blog);
+        for(Blog b:list){
+            int likesCount=likesService.selectByFidAndModule(b.getId(), LikesModuleEnum.BLOG.getValue());
+            b.setLikesCount(likesCount);
+        }
         return PageInfo.of(list);
     }
 
@@ -114,6 +137,13 @@ public class BlogService {
                         .collect(Collectors.toSet());
                 blogSet.addAll(collect);
             }
-        }return blogSet;
+        }
+        blogSet=blogSet.stream().limit(5).collect(Collectors.toSet());
+        blogSet.forEach(b->{
+            int likesCount=likesService.selectByFidAndModule(b.getId(), LikesModuleEnum.BLOG.getValue());
+            b.setCollectCount(likesCount);
+        });
+        return blogSet;
+
     }
 }

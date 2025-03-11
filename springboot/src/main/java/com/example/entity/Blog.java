@@ -25,11 +25,54 @@ public class Blog {
     private String date;
     /** 浏览量 */
     private Integer readCount;
+    /** 点赞数 */
+    private Integer likesCount;
+    /** 收藏量 */
+    private Integer collectCount;
+
     private Integer categoryId;
     private String categoryName;
     private String userName;
 
     private User user;
+
+    private Boolean userLike;//判断点赞人员是否为当前登录的用户
+
+    private Boolean userCollect;//判断收藏人员是否为当前登录的用户
+
+    public Boolean getUserCollect() {
+        return userCollect;
+    }
+
+    public void setUserCollect(Boolean userCollect) {
+        this.userCollect = userCollect;
+    }
+
+    public Boolean getUserLike() {
+        return userLike;
+    }
+    public Integer getCollectCount() {
+        return collectCount;
+    }
+
+    public void setCollectCount(Integer collectCount) {
+        this.collectCount = collectCount;
+    }
+    public void setUserLike(Boolean userlike) {
+        this.userLike = userlike;
+    }
+
+    public Blog(Integer likesCount) {
+        this.likesCount = likesCount;
+    }
+
+    public Integer getLikesCount() {
+        return likesCount;
+    }
+
+    public void setLikesCount(Integer likesCount) {
+        this.likesCount = likesCount;
+    }
 
     public User getUser() {
         return user;
