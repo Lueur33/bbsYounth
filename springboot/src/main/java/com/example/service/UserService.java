@@ -7,6 +7,8 @@ import com.example.entity.Admin;
 import com.example.entity.User;
 import com.example.exception.CustomException;
 import com.example.mapper.UserMapper;
+import com.github.pagehelper.PageHelper;
+import com.github.pagehelper.PageInfo;
 import org.springframework.stereotype.Service;
 
 import javax.annotation.Resource;
@@ -50,4 +52,20 @@ public class UserService {
     public void updateById(User user) {
         userMapper.updateById(user);
     }
+
+    public User selectById(Integer id) {
+        return userMapper.selectById(id);
+    }
+
+    public List<User> selectAll(User user) {
+        return userMapper.selectAll(user);
+    }
+
+    public PageInfo<User> selectPage(User user, Integer pageNum, Integer pageSize) {
+        PageHelper.startPage(pageNum, pageSize);
+        List<User> list = userMapper.selectAll(user);
+        return PageInfo.of(list);
+    }
+
+
 }

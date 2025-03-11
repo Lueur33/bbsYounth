@@ -9,4 +9,6 @@ public interface UserMapper {
     User selectByUsername(String username);
     void deleteById(Integer id);
     void updateById(User user);
+    User selectById(Integer id);
+    List<User> selectAll(User user);
 }
