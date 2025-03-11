@@ -1,5 +1,7 @@
 package com.example.entity;
 
+import java.util.Objects;
+
 /**
  * 博客信息
  */
@@ -26,6 +28,16 @@ public class Blog {
     private Integer categoryId;
     private String categoryName;
     private String userName;
+
+    private User user;
+
+    public User getUser() {
+        return user;
+    }
+
+    public void setUser(User user) {
+        this.user = user;
+    }
 
     public String getCategoryName() {
         return categoryName;
@@ -121,4 +133,17 @@ public class Blog {
     public void setReadCount(Integer readCount) {
         this.readCount = readCount;
     }
+
+    @Override
+    public boolean equals(Object o){
+        if(this == o)return true;
+        if(!(o instanceof  Blog))return false;
+        Blog blog =(Blog) o;
+        return Objects.equals(getId(),blog.getId());
+    }
+    @Override
+    public  int hashCode(){
+        return Objects.hash(getId());
+    }
+
 }

@@ -1,6 +1,7 @@
 package com.example.service;
 
 import cn.hutool.core.date.DateUtil;
+import cn.hutool.core.util.ObjectUtil;
 import cn.hutool.json.JSONArray;
 import cn.hutool.json.JSONUtil;
 import com.example.common.enums.RoleEnum;
@@ -10,11 +11,13 @@ import com.example.utils.TokenUtils;
 import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;
 import javax.annotation.Resource;
+import javax.print.attribute.standard.JobHoldUntil;
 
 import org.apache.el.parser.Token;
 import org.springframework.stereotype.Service;
 
 import java.util.*;
+import java.util.stream.Collectors;
 
 
 /**
@@ -26,6 +29,8 @@ public class BlogService {
     @Resource
     private BlogMapper blogMapper;
 
+    @Resource
+    UserService userService;
     /**
      * 新增
      */
@@ -65,7 +70,10 @@ public class BlogService {
      * 根据ID查询
      */
     public Blog selectById(Integer id) {
-        return blogMapper.selectById(id);
+        Blog blog=blogMapper.selectById(id);
+        User user=userService.selectById(blog.getUserId());
+        blog.setUser(user);//设置作者信息
+        return blog;
     }
 
     /**
@@ -84,4 +92,28 @@ public class BlogService {
         return PageInfo.of(list);
     }
 
+    public List<Blog> selectTop() {
+        List<Blog> blogList = this.selectAll(null);
+        blogList = blogList.stream().sorted((b1, b2) -> b2.getReadCount().compareTo(b1.getReadCount()))
+                .limit(20)
+                .collect(Collectors.toList());
+        return blogList;
+    }
+
+    public Set<Blog> selectRecommend(Integer blogId) {
+        Blog blog=this.selectById(blogId);
+        String tags=blog.getTags();
+        Set<Blog> blogSet=new HashSet();
+        if(ObjectUtil.isNotEmpty(tags)) {
+            List<Blog> blogList = this.selectAll(null);
+            JSONArray tagsArr = JSONUtil.parseArray(tags);
+            for (Object tag : tagsArr) {
+                //筛选初包含当前博客标签的其他内容列表
+                Set<Blog> collect = blogList.stream().filter
+                        (b -> b.getTags().contains(tags.toString()) && !blogId.equals(b.getId()))
+                        .collect(Collectors.toSet());
+                blogSet.addAll(collect);
+            }
+        }return blogSet;
+    }
 }

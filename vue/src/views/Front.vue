@@ -5,15 +5,20 @@
     <div class="front-header">
       <div class="front-header-left">
         <img src="@/assets/imgs/logo.png" alt="">
-        <div class="title">项目前台</div>
+        <div class="title">青春议事厅</div>
       </div>
       <div class="front-header-center">
         <div class="front-header-nav">
           <el-menu :default-active="$route.path" mode="horizontal" router>
-						<el-menu-item index="/front/home">首页</el-menu-item>
+            <el-menu-item index="/front/home">首页</el-menu-item>
+            <el-menu-item index="/front/activity">活动中心</el-menu-item>
 						<el-menu-item index="/front/person">个人中心</el-menu-item>
           </el-menu>
         </div>
+      </div>
+      <div>
+        <el-input style="width:260px;margin-right:10px" placeholder="请输入关键字搜索"></el-input>
+        <el-button type="success">搜 索</el-button>
       </div>
       <div class="front-header-right">
         <div v-if="!user.username">
@@ -24,7 +29,7 @@
           <el-dropdown>
             <div class="front-header-dropdown">
               <img :src="user.avatar" alt="">
-              <div style="margin-left: 10px">
+              <div style="margin-left: 10px;color:#fff">
                 <span>{{ user.name }}</span><i class="el-icon-arrow-down" style="margin-left: 5px"></i>
               </div>
             </div>
