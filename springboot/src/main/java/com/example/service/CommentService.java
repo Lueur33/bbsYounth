@@ -12,6 +12,7 @@ import org.springframework.stereotype.Service;
 
 import javax.annotation.Resource;
 import java.util.List;
+import java.util.stream.Collectors;
 
 /**
  * 业务处理
@@ -71,6 +72,20 @@ public class CommentService {
      */
     public List<Comment> selectAll(Comment comment) {
         return commentMapper.selectAll(comment);
+    }
+    /**
+     * 查询所有
+     */
+    public List<Comment> selectForUser(Comment comment) {
+        List<Comment> commentList = commentMapper.selectForUser(comment);//查询一级评论
+        for (Comment c : commentList) {//查询回复列表
+            Comment param = new Comment();
+            param.setRootId(c.getId());
+            List<Comment> children = this.selectAll(param);
+            children=children.stream().filter(child -> !child.getId().equals(c.getId())).collect(Collectors.toList());//排除当前最外层节点
+            c.setChilder(children);
+        }
+        return commentList;
     }
 
     /**

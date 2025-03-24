@@ -22,23 +22,56 @@
         </div>
         <!--点赞和收藏-->
         <div class="card" style="margin-bottom: 5px;text-align: center;font-size: 20px;color:#666">
-          <span style="margin-right: 20px; cursor: pointer;" @click="setLikes" :class="{'active' : blog.userLike}"><i class="el-icon-like"></i> {{ blog.likesCount }}</span>
-          <span style="margin-right: 20px; cursor: pointer;" @click="setCollect" :class="{'active' : blog.userCollect}"><i class="el-icon-star-off"></i> {{ blog.collectCount }}</span>
-          <span style="cursor:pointer"><i class="el-icon-star-off"></i>10</span>
+          <span style="margin-right: 30px; cursor: pointer;" @click="setLikes" :class="{'active' : blog.userLike}"><i class="el-icon-like"></i> {{ blog.likesCount }}</span>
+          <span style=" cursor: pointer;" @click="setCollect" :class="{'active' : blog.userCollect}"><i class="el-icon-star-off"></i> {{ blog.collectCount }}</span>
         </div>
 
         <!--评论区-->
         <div class="card">
           <h2 style="margin-bottom:20px">评论 {{commentCount}}</h2>
-          <div>
+          <div style="margin-bottom:20px">
             <el-input type="textarea" placeholder="请输入评论内容" v-model="commentContent"></el-input>
             <div style="text-align: right;margin-top: 5px">
               <el-button type="primary" @click="addComment">评 论</el-button>
             </div>
           </div>
+          <div>
+            <div style="display:flex;grid-gap: 20px;margin-bottom: 20px" v-for="item in commentList " :key="item.id">
+              <img :src="item.avatar" alt="" style="width: 50px;height:50px;border-radius: 50%" >
+              <div style="flex:1">
+                <!--一级评论-->
+                <div style="margin-bottom:10px">
+                  <div style="color: #666;margin-bottom: 10px">{{ item.userName }}</div>
+                  <div style="color:#444;margin-bottom: 10px">{{ item.content}}</div>
+                  <div style="color: #888;font-size: 13px">
+                    <span style="margin-right: 10px">{{item.time}}</span>
+                    <span style="cursor: pointer;margin-right: 10px"><i class="el-icon-s-comment"></i>评论</span>
+                    <span style="cursor: pointer"><i class="el-icon-like"></i>点赞</span>
+                    <span></span>
+                  </div>
+                  <!--回复-->
+                  <div style="display:flex;grid-gap: 20px;margin-bottom: 20px" v-for="sub in childer" :key="item.id">
+                    <img :src="sub.avatar" alt="" style="width: 50px;height:50px;border-radius: 50%" >
+                    <div style="flex:1">
+                      <div style="margin-bottom:10px">
+                        <div style="color: #666;margin-bottom: 10px">{{ sub.userName }}</div>
+                        <div style="color:#444;margin-bottom: 10px">{{ sub.content}}</div>
+                        <div style="color: #888;font-size: 13px">
+                          <span style="margin-right: 10px">{{sub.time}}</span>
+                          <span style="cursor: pointer;margin-right: 10px"><i class="el-icon-s-comment"></i>评论</span>
+                          <span style="cursor: pointer"><i class="el-icon-like"></i>点赞</span>
+                          <span></span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
-
       </div>
+
       <!--页面右侧栏-->
       <div style="width:260px;">
         <!--博主信息-->
@@ -91,6 +124,7 @@
       </div>
 
     </div>
+
     <Footer></Footer>
   </div>
 </template>
@@ -109,7 +143,8 @@ export default {
       tagsArr:[],
       recommendList:[],
       commentCount:0,
-      commentContent:''
+      commentContent:'',
+      commentList:[]
     }
   },
   created(){
@@ -121,7 +156,7 @@ export default {
       this.$request.get('/comment/selectAll', {
         params:{fid: this.blogId, module: '博客'}
       }).then(res=>{
-        console.log(res.data)
+        this.commentList=res.data || []
       })
     },
     addComment(){

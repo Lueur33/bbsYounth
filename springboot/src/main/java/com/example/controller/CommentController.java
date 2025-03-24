@@ -4,6 +4,7 @@ import com.example.common.Result;
 import com.example.entity.Comment;
 import com.example.service.CommentService;
 import com.github.pagehelper.PageInfo;
+import org.apache.logging.log4j.message.ReusableMessage;
 import org.springframework.web.bind.annotation.*;
 import javax.annotation.Resource;
 import java.util.List;
@@ -69,6 +70,14 @@ public class CommentController {
     @GetMapping("/selectAll")
     public Result selectAll(Comment comment) {
         List<Comment> list = commentService.selectAll(comment);
+        return Result.success(list);
+    }
+    /**
+     * 查询当前博客状态
+     */
+    @GetMapping("/selectForUser")
+    public Result selectForUser(Comment comment){
+        List<Comment> list = commentService.selectForUser(comment);
         return Result.success(list);
     }
 

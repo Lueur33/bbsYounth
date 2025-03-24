@@ -1,5 +1,7 @@
 package com.example.entity;
 
+import java.util.List;
+
 public class Comment {
 
     /** ID */
@@ -21,7 +23,27 @@ public class Comment {
     /** 评论人姓名*/
     private String userName;
 
+    private String avatar;
+
     private String module;
+
+    private List<Comment> childer;
+
+    public List<Comment> getChilder() {
+        return childer;
+    }
+
+    public void setChilder(List<Comment> childer) {
+        this.childer = childer;
+    }
+
+    public String getAvatar() {
+        return avatar;
+    }
+
+    public void setAvatar(String avatar) {
+        this.avatar = avatar;
+    }
 
     public String getUserName() {
         return userName;

@@ -33,5 +33,9 @@ public interface CommentMapper {
      * 查询所有
      */
     List<Comment> selectAll(Comment comment);
+    /**
+     * 查询前台显示的博客信息
+     */
+    List<Comment> selectForUser(Comment comment);
 
 }

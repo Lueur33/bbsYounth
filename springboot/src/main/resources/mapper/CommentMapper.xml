@@ -10,12 +10,28 @@
 
     <select id="selectAll" resultType="com.example.entity.Comment">
         select
-        comment.*,user.name as userName
+        comment.*,user.name as userName,user.avatar as avatar
         from comment
         left join user
         on comment.user_id = user.id
         <where>
             <if test="userName != null"> and user.name like concat('%', #{userName}, '%')</if>
+            <if test="fid != null"> and comment.fid =#{fid}</if>
+            <if test="module != null"> and comment.module = #{module}</if>
+        </where>
+        order by id desc
+    </select>
+    <select id="selectForUser" resultType="com.example.entity.Comment">
+        select
+        comment.*,user.name as userName,user.avatar as avatar
+        from comment
+        left join user
+        on comment.user_id = user.id
+        <where>
+            <if test="userName != null"> and user.name like concat('%', #{userName}, '%')</if>
+            <if test="fid != null"> and comment.fid =#{fid}</if>
+            <if test="module != null"> and comment.module = #{module}</if>
+            and fid=null
         </where>
         order by id desc
     </select>
