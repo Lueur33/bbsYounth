@@ -3,7 +3,7 @@ package com.example.entity;
 import java.util.Objects;
 
 /**
- * 博客信息
+ * 博客信息 lombok
  */
 public class Blog {
 
@@ -64,6 +64,9 @@ public class Blog {
 
     public Blog(Integer likesCount) {
         this.likesCount = likesCount;
+    }
+
+    public Blog() {
     }
 
     public Integer getLikesCount() {

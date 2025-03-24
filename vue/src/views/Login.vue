@@ -7,7 +7,8 @@
           <el-input size="medium" prefix-icon="el-icon-user" placeholder="请输入账号" v-model="form.username"></el-input>
         </el-form-item>
         <el-form-item prop="password">
-          <el-input size="medium" prefix-icon="el-icon-lock" placeholder="请输入密码" show-password  v-model="form.password"></el-input>
+          <el-input size="medium" prefix-icon="el-icon-lock" placeholder="请输入密码" show-password
+                    v-model="form.password"></el-input>
         </el-form-item>
         <el-form-item prop="role">
           <el-radio-group v-model="form.role">
@@ -18,12 +19,15 @@
         <el-form-item prop="code">
           <div style="display: flex">
             <el-input style="flex: 1" size="medium" v-model="code"></el-input>
-            <Identify :identifyCode="identifyCode" @click.native="refreshCode" />
+            <Identify :identifyCode="identifyCode" @click.native="refreshCode"/>
           </div>
         </el-form-item>
         <el-form-item>
-          <el-button size="medium" style="width: 100%; background-color: #2a60c9; border-color: #2a60c9; color: white" @click="login">登 录</el-button>
+          <el-button size="medium" style="width: 100%; background-color: #2a60c9; border-color: #2a60c9; color: white"
+                     @click="login">登 录
+          </el-button>
         </el-form-item>
+        <!--        !important > 行内样式 > id选择器 > class选择器 > 元素选择器 div a ::after > * 通配选择器 -->
         <div style="display: flex; align-items: center">
           <div style="flex: 1"></div>
           <div style="flex: 1; text-align: right">
@@ -45,13 +49,13 @@ export default {
   },
   data() {
     return {
-      form: { role: 'ADMIN' },
+      form: {role: 'ADMIN'},
       rules: {
         username: [
-          { required: true, message: '请输入账号', trigger: 'blur' },
+          {required: true, message: '请输入账号', trigger: 'blur'},
         ],
         password: [
-          { required: true, message: '请输入密码', trigger: 'blur' },
+          {required: true, message: '请输入密码', trigger: 'blur'},
         ]
       },
       code: '',   // 表单绑定的验证码
@@ -63,6 +67,15 @@ export default {
   },
   mounted() {
     this.refreshCode()
+    window.addEventListener('keyup', (e) => {
+      if (e.key === 'Enter' || e.keyCode === 13) {
+        this.login()
+      }
+    })
+  },
+  beforeDestroy() {
+    window.removeEventListener('keyup', () => {
+    })
   },
   methods: {
     // 切换验证码
@@ -119,12 +132,14 @@ export default {
   height: 100vh;
   overflow: hidden;
   background-image: url("@/assets/imgs/bg.jpg");
-  background-size: 100%;
+  background-size: cover;
   display: flex;
   align-items: center;
   justify-content: center;
   color: #666;
+  background-repeat: no-repeat;
 }
+
 a {
   color: #2a60c9;
 }

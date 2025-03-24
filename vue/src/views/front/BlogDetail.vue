@@ -29,7 +29,13 @@
 
         <!--评论区-->
         <div class="card">
-          <div>评论区</div>
+          <h2 style="margin-bottom:20px">评论 {{commentCount}}</h2>
+          <div>
+            <el-input type="textarea" placeholder="请输入评论内容" v-model="commentContent"></el-input>
+            <div style="text-align: right;margin-top: 5px">
+              <el-button type="primary" @click="addComment">评 论</el-button>
+            </div>
+          </div>
         </div>
 
       </div>
@@ -101,13 +107,31 @@ export default {
       blogId: this.$route.query.blogId,
       blog: {},
       tagsArr:[],
-      recommendList:[]
+      recommendList:[],
+      commentCount:0,
+      commentContent:''
     }
   },
   created(){
     this.load()
+    this.loadComment()
   },
   methods:{
+    loadComment(){
+      this.$request.get('/comment/selectAll', {
+        params:{fid: this.blogId, module: '博客'}
+      }).then(res=>{
+        console.log(res.data)
+      })
+    },
+    addComment(){
+      this.$request.post('/comment/add',{content:this.commentContent,fid: this.blogId, module: '博客'}).then(res=>{
+        if( res.code === '200'){
+          this.$message.success('操作成功')
+          this.loadComment()//重新加载数据
+        }
+      })
+    },
     setLikes(){
       this.$request.post('/likes/set',{ fid:this.blogId,module:'博客'}).then(res=> {
         if( res.code === '200'){

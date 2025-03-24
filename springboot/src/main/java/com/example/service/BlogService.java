@@ -141,7 +141,7 @@ public class BlogService {
         blogSet=blogSet.stream().limit(5).collect(Collectors.toSet());
         blogSet.forEach(b->{
             int likesCount=likesService.selectByFidAndModule(b.getId(), LikesModuleEnum.BLOG.getValue());
-            b.setCollectCount(likesCount);
+            b.setLikesCount(likesCount);
         });
         return blogSet;
 
