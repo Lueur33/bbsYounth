@@ -1,7 +1,11 @@
 package com.example.service;
 
+import cn.hutool.core.date.DateUtil;
+import com.example.common.enums.RoleEnum;
+import com.example.entity.Account;
 import com.example.entity.Comment;
 import com.example.mapper.CommentMapper;
+import com.example.utils.TokenUtils;
 import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;
 import org.springframework.stereotype.Service;
@@ -22,7 +26,14 @@ public class CommentService {
      * 新增
      */
     public void add(Comment comment) {
-        commentMapper.insert(comment);
+        Account currentUser = TokenUtils.getCurrentUser();
+        if(RoleEnum.USER.name().equals(currentUser.getRole())){
+            comment.setUserId(currentUser.getId());
+        }
+        comment.setTime(DateUtil.now());
+        commentMapper.insert(comment);//插入数据获取主键ID
+        comment.setRootId(comment.getId());
+        commentMapper.updateById(comment);//重新设置数据
     }
 
     /**
