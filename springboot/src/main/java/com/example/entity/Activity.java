@@ -22,6 +22,15 @@ public class Activity {
     private Integer readCount;
     private String content;
     private String cover;
+    private Boolean isEnd;
+
+    public void setIsEnd(Boolean isEnd) {
+        this.isEnd=isEnd;
+    }
+
+    public Boolean getIsEnd() {
+        return this.isEnd;
+    }
 
     public Integer getId() {
         return id;

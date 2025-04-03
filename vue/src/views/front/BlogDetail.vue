@@ -25,50 +25,8 @@
           <span style="margin-right: 30px; cursor: pointer;" @click="setLikes" :class="{'active' : blog.userLike}"><i class="el-icon-like"></i> {{ blog.likesCount }}</span>
           <span style=" cursor: pointer;" @click="setCollect" :class="{'active' : blog.userCollect}"><i class="el-icon-star-off"></i> {{ blog.collectCount }}</span>
         </div>
-
-        <!--评论区-->
-        <div class="card">
-          <h2 style="margin-bottom:20px">评论 {{commentCount}}</h2>
-          <div style="margin-bottom:20px">
-            <el-input type="textarea" placeholder="请输入评论内容" v-model="commentContent"></el-input>
-            <div style="text-align: right;margin-top: 5px">
-              <el-button type="primary" @click="addComment">评 论</el-button>
-            </div>
-          </div>
-          <div>
-            <div style="display:flex;grid-gap: 20px;margin-bottom: 20px" v-for="item in commentList " :key="item.id">
-              <img :src="item.avatar" alt="" style="width: 50px;height:50px;border-radius: 50%" >
-              <div style="flex:1">
-                <!--一级评论-->
-                <div style="margin-bottom:10px">
-                  <div style="color: #666;margin-bottom: 10px">{{ item.userName }}</div>
-                  <div style="color:#444;margin-bottom: 10px">{{ item.content}}</div>
-                  <div style="color: #888;font-size: 13px">
-                    <span style="margin-right: 10px">{{item.time}}</span>
-                    <span style="cursor: pointer;margin-right: 10px"><i class="el-icon-s-comment"></i>评论</span>
-                    <span style="cursor: pointer"><i class="el-icon-like"></i>点赞</span>
-                    <span></span>
-                  </div>
-                  <!--回复-->
-                  <div style="display:flex;grid-gap: 20px;margin-bottom: 20px" v-for="sub in childer" :key="item.id">
-                    <img :src="sub.avatar" alt="" style="width: 50px;height:50px;border-radius: 50%" >
-                    <div style="flex:1">
-                      <div style="margin-bottom:10px">
-                        <div style="color: #666;margin-bottom: 10px">{{ sub.userName }}</div>
-                        <div style="color:#444;margin-bottom: 10px">{{ sub.content}}</div>
-                        <div style="color: #888;font-size: 13px">
-                          <span style="margin-right: 10px">{{sub.time}}</span>
-                          <span style="cursor: pointer;margin-right: 10px"><i class="el-icon-s-comment"></i>评论</span>
-                          <span style="cursor: pointer"><i class="el-icon-like"></i>点赞</span>
-                          <span></span>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
+        <div>
+            <Comment :fid="blogId" module="博客" />
         </div>
       </div>
 
@@ -131,10 +89,12 @@
 
 <script>
 import Footer from "@/components/Footer";
+import Comment from "@/components/Comment";
 export default {
   name:"BlogDetail",
   components:{
-    Footer
+    Footer,
+    Comment
   },
   data(){
     return {
@@ -152,12 +112,26 @@ export default {
     this.loadComment()
   },
   methods:{
+    addReply(item){
+      this.$request.post('/comment/add',{pid:item.pid,rootId:item.rootId,content:item.replyContent,fid: this.blogId, module: '博客'}).then(res=>{
+        if( res.code === '200'){
+          this.$message.success('操作成功')
+          this.loadComment()//重新加载数据
+        }
+      })
+    },
     loadComment(){
-      this.$request.get('/comment/selectAll', {
+      this.$request.get('/comment/selectForUser', {
         params:{fid: this.blogId, module: '博客'}
       }).then(res=>{
         this.commentList=res.data || []
       })
+      this.$request.get('/comment/selectCount', {
+        params:{fid: this.blogId, module: '博客'}
+      }).then(res=>{
+        this.commentCount=res.data || 0
+      })
+
     },
     addComment(){
       this.$request.post('/comment/add',{content:this.commentContent,fid: this.blogId, module: '博客'}).then(res=>{

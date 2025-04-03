@@ -33,8 +33,10 @@ public class CommentService {
         }
         comment.setTime(DateUtil.now());
         commentMapper.insert(comment);//插入数据获取主键ID
-        comment.setRootId(comment.getId());
-        commentMapper.updateById(comment);//重新设置数据
+        if(comment.getRootId()==null){
+            comment.setRootId(comment.getId());
+            commentMapper.updateById(comment);//重新设置数据
+        }
     }
 
     /**
@@ -83,7 +85,7 @@ public class CommentService {
             param.setRootId(c.getId());
             List<Comment> children = this.selectAll(param);
             children=children.stream().filter(child -> !child.getId().equals(c.getId())).collect(Collectors.toList());//排除当前最外层节点
-            c.setChilder(children);
+            c.setChildren(children);
         }
         return commentList;
     }
@@ -97,4 +99,7 @@ public class CommentService {
         return PageInfo.of(list);
     }
 
+    public Integer selectCount(Integer fid, String module) {
+        return commentMapper.selectCount(fid,module);
+    }
 }

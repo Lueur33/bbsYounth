@@ -91,5 +91,13 @@ public class CommentController {
         PageInfo<Comment> page = commentService.selectPage(comment, pageNum, pageSize);
         return Result.success(page);
     }
+    /**
+     * 评论数查询
+     */
+    @GetMapping("/selectCount")
+    public Result selectCount(@RequestParam Integer fid,@RequestParam String module){
+        Integer count= commentService.selectCount(fid, module);
+        return Result.success(count);
+    }
 
 }

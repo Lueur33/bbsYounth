@@ -27,14 +27,14 @@ public class Comment {
 
     private String module;
 
-    private List<Comment> childer;
+    private List<Comment> children;
 
-    public List<Comment> getChilder() {
-        return childer;
+    public List<Comment> getChildren() {
+        return children;
     }
 
-    public void setChilder(List<Comment> childer) {
-        this.childer = childer;
+    public void setChildren(List<Comment> children) {
+        this.children = children;
     }
 
     public String getAvatar() {
