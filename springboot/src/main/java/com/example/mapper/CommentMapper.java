@@ -40,9 +40,7 @@ public interface CommentMapper {
      */
     List<Comment> selectForUser(Comment comment);
 
-    /**
-     *查询所有评论的数量
-     */
-    @Select("select count(*) from comment where fid =#{fid} and module=#{module} ")
-    Integer selectCount(@Param("fid") Integer fid,@Param("module") String module);
+    @Select("select count(*) from comment where fid=#{fid} and module=#{module} ")
+    Integer selectCount(@Param("fid") Integer fid, @Param("module") String module);
+
 }

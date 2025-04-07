@@ -29,6 +29,8 @@ public class Comment {
 
     private List<Comment> children;
 
+    private String replyUser;//回复人的名称
+
     public List<Comment> getChildren() {
         return children;
     }

@@ -79,7 +79,21 @@ public class BlogService {
      */
     public Blog selectById(Integer id) {
         Blog blog=blogMapper.selectById(id);
+        //统计博客数量、点赞数量、收藏数量
         User user=userService.selectById(blog.getUserId());
+        List<Blog> userBlogList = blogMapper.selectUserBlog(user.getId());
+        user.setBlogCount(userBlogList.size());
+        int userLikesCount=0;
+        int userCollectCount=0;
+        for(Blog b : userBlogList){
+            Integer fid = b.getId();
+            int likescount=likesService.selectByFidAndModule(fid,LikesModuleEnum.BLOG.getValue());
+            userLikesCount+=likescount;
+            int collectcount=collectService.selectByFidAndModule(fid,CollectModuleEnum.BLOG.getValue());
+            userCollectCount+=collectcount;
+        }
+        user.setLikesCount(userLikesCount);
+        user.setCountCount(userCollectCount);
         blog.setUser(user);//设置作者信息
         //查询当前点赞信息
         int likesCount=likesService.selectByFidAndModule(id, LikesModuleEnum.BLOG.getValue());
@@ -91,6 +105,9 @@ public class BlogService {
         blog.setCollectCount(collectCount);
         Collect userCollect=collectService.selectUserCollect(id,CollectModuleEnum.BLOG.getValue());
         blog.setUserCollect(userCollect != null);
+        //更新博客浏览量
+        blog.setReadCount(blog.getReadCount()+1);
+        this.updateById(blog);
         return blog;
 
     }

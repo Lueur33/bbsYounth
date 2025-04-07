@@ -14,6 +14,43 @@ public class User extends Account {
     private String info;
     private String birth;
 
+    private Integer blogCount;
+    private Integer countCount;
+    private Integer likesCount;
+    private Integer collectCount;
+
+    public Integer getCollectCount() {
+        return collectCount;
+    }
+
+    public void setCollectCount(Integer collectCount) {
+        this.collectCount = collectCount;
+    }
+
+    public Integer getBlogCount() {
+        return blogCount;
+    }
+
+    public void setBlogCount(Integer blogCount) {
+        this.blogCount = blogCount;
+    }
+
+    public Integer getCountCount() {
+        return countCount;
+    }
+
+    public void setCountCount(Integer countCount) {
+        this.countCount = countCount;
+    }
+
+    public Integer getLikesCount() {
+        return likesCount;
+    }
+
+    public void setLikesCount(Integer likesCount) {
+        this.likesCount = likesCount;
+    }
+
     @Override
     public Integer getId() {
         return id;

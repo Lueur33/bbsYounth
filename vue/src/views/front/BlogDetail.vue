@@ -25,9 +25,8 @@
           <span style="margin-right: 30px; cursor: pointer;" @click="setLikes" :class="{'active' : blog.userLike}"><i class="el-icon-like"></i> {{ blog.likesCount }}</span>
           <span style=" cursor: pointer;" @click="setCollect" :class="{'active' : blog.userCollect}"><i class="el-icon-star-off"></i> {{ blog.collectCount }}</span>
         </div>
-        <div>
-            <Comment :fid="blogId" module="博客" />
-        </div>
+        <!--评论区-->
+        <Comment :fid="blogId" module="博客"></Comment>
       </div>
 
       <!--页面右侧栏-->
@@ -44,15 +43,15 @@
           <div style="display: flex">
             <div style="flex: 1;text-align: center">
               <div style="margin-bottom: 5px">文章</div>
-              <div style="color:#666">10</div>
+              <div style="color:#666">{{blog.user?.blogCount}}</div>
             </div>
             <div style="flex: 1;text-align: center">
               <div style="margin-bottom: 5px">点赞</div>
-              <div style="color:#666">10</div>
+              <div style="color:#666">{{blog.user?.likesCount}}</div>
             </div>
             <div style="flex: 1;text-align: center">
               <div style="margin-bottom: 5px">收藏</div>
-              <div style="color:#666">10</div>
+              <div style="color:#666">{{blog.user?.collectCount}}</div>
             </div>
           </div>
         </div>
@@ -93,54 +92,21 @@ import Comment from "@/components/Comment";
 export default {
   name:"BlogDetail",
   components:{
-    Footer,
-    Comment
+    Comment,
+    Footer
   },
   data(){
     return {
       blogId: this.$route.query.blogId,
       blog: {},
       tagsArr:[],
-      recommendList:[],
-      commentCount:0,
-      commentContent:'',
-      commentList:[]
+      recommendList:[]
     }
   },
   created(){
     this.load()
-    this.loadComment()
   },
   methods:{
-    addReply(item){
-      this.$request.post('/comment/add',{pid:item.pid,rootId:item.rootId,content:item.replyContent,fid: this.blogId, module: '博客'}).then(res=>{
-        if( res.code === '200'){
-          this.$message.success('操作成功')
-          this.loadComment()//重新加载数据
-        }
-      })
-    },
-    loadComment(){
-      this.$request.get('/comment/selectForUser', {
-        params:{fid: this.blogId, module: '博客'}
-      }).then(res=>{
-        this.commentList=res.data || []
-      })
-      this.$request.get('/comment/selectCount', {
-        params:{fid: this.blogId, module: '博客'}
-      }).then(res=>{
-        this.commentCount=res.data || 0
-      })
-
-    },
-    addComment(){
-      this.$request.post('/comment/add',{content:this.commentContent,fid: this.blogId, module: '博客'}).then(res=>{
-        if( res.code === '200'){
-          this.$message.success('操作成功')
-          this.loadComment()//重新加载数据
-        }
-      })
-    },
     setLikes(){
       this.$request.post('/likes/set',{ fid:this.blogId,module:'博客'}).then(res=> {
         if( res.code === '200'){
@@ -210,5 +176,7 @@ p {
 .recommend-title:hover{
   color:#2A60C9;
 }
-
+.comment-active{
+  color:#2A60C9;
+}
 </style>

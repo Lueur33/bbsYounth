@@ -77,7 +77,7 @@ public class CommentController {
      */
     @GetMapping("/selectForUser")
     public Result selectForUser(Comment comment){
-        List<Comment> list = commentService.selectForUser(comment);
+        List<Comment> list = commentService.selectAll(comment);
         return Result.success(list);
     }
 
@@ -92,12 +92,13 @@ public class CommentController {
         return Result.success(page);
     }
     /**
-     * 评论数查询
+     * 统计评论数
      */
     @GetMapping("/selectCount")
     public Result selectCount(@RequestParam Integer fid,@RequestParam String module){
-        Integer count= commentService.selectCount(fid, module);
+        Integer count= commentService.selectCount(fid,module);
         return Result.success(count);
     }
+
 
 }

@@ -37,6 +37,7 @@ public class CommentService {
             comment.setRootId(comment.getId());
             commentMapper.updateById(comment);//重新设置数据
         }
+
     }
 
     /**
