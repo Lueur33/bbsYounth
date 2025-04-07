@@ -17,9 +17,7 @@
                 activity.start
               }} ~ {{ activity.end }}</span></div>
             <div style="color: #666; margin-bottom: 10px"><i class="el-icon-location"></i> 地址
-              <a style="color: #2a60c9; margin-left: 5px" :href="activity.address"
-                 v-if="activity.form === '线上'">{{ activity.address }}</a>
-              <span style="margin-left: 5px" v-else>{{ activity.address }}</span>
+              <span style="margin-left: 5px" >{{ activity.address }}</span>
               <el-tag style="margin-left: 5px" type="primary" size="mini">{{ activity.form }}</el-tag>
             </div>
           </div>
