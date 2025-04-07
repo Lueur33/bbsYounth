@@ -65,7 +65,7 @@ export default {
         params: {
           pageNum: this.pageNum,
           pageSize: this.pageSize,
-          categoryName: this.categoryName === '全部博客' ? null : this.categoryName,
+          categoryName: this.categoryName === '全部内容' ? undefined : this.categoryName,
           title: this.$route.query.title
         }
       }).then(res => {

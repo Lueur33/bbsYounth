@@ -29,6 +29,14 @@ public class Comment {
 
     private List<Comment> children;
 
+    public String getReplyUser() {
+        return replyUser;
+    }
+
+    public void setReplyUser(String replyUser) {
+        this.replyUser = replyUser;
+    }
+
     private String replyUser;//回复人的名称
 
     public List<Comment> getChildren() {

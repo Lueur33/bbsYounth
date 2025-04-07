@@ -77,7 +77,7 @@ public class CommentController {
      */
     @GetMapping("/selectForUser")
     public Result selectForUser(Comment comment){
-        List<Comment> list = commentService.selectAll(comment);
+        List<Comment> list = commentService.selectForUser(comment);
         return Result.success(list);
     }
 

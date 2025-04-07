@@ -15,7 +15,7 @@
         <img :src="item.avatar" alt="" style="width: 50px; height: 50px; border-radius: 50%">
         <div style="flex: 1">
           <!--                这是第一级评论-->
-          <div style="margin-bottom: 10px">
+          <div style="margin-bottom: 20px">
             <div style="color: #666; margin-bottom: 10px">{{ item.userName }}</div>
             <div style="color: #444; margin-bottom: 10px">{{ item.content }}</div>
             <div style="color: #888; font-size: 13px; margin-bottom: 10px"><span style="margin-right: 20px">{{ item.time }}</span>

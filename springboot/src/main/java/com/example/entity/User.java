@@ -15,7 +15,6 @@ public class User extends Account {
     private String birth;
 
     private Integer blogCount;
-    private Integer countCount;
     private Integer likesCount;
     private Integer collectCount;
 
@@ -33,14 +32,6 @@ public class User extends Account {
 
     public void setBlogCount(Integer blogCount) {
         this.blogCount = blogCount;
-    }
-
-    public Integer getCountCount() {
-        return countCount;
-    }
-
-    public void setCountCount(Integer countCount) {
-        this.countCount = countCount;
     }
 
     public Integer getLikesCount() {

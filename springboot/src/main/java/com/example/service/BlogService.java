@@ -93,7 +93,7 @@ public class BlogService {
             userCollectCount+=collectcount;
         }
         user.setLikesCount(userLikesCount);
-        user.setCountCount(userCollectCount);
+        user.setCollectCount(userCollectCount);
         blog.setUser(user);//设置作者信息
         //查询当前点赞信息
         int likesCount=likesService.selectByFidAndModule(id, LikesModuleEnum.BLOG.getValue());
