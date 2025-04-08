@@ -2,8 +2,8 @@ package com.example.entity;
 
 public class ActivitySign {
     private Integer id;
-    private Integer user_id;
-    private Integer activity_id;
+    private Integer userId;
+    private Integer activityId;
     private String time;
 
     public Integer getId() {
@@ -14,20 +14,20 @@ public class ActivitySign {
         this.id = id;
     }
 
-    public Integer getUser_id() {
-        return user_id;
+    public Integer getUserId() {
+        return userId;
     }
 
-    public void setUser_id(Integer user_id) {
-        this.user_id = user_id;
+    public void setUserId(Integer userId) {
+        this.userId = userId;
     }
 
-    public Integer getActivity_id() {
-        return activity_id;
+    public Integer getActivityId() {
+        return activityId;
     }
 
-    public void setActivity_id(Integer activity_id) {
-        this.activity_id = activity_id;
+    public void setActivityId(Integer activityId) {
+        this.activityId = activityId;
     }
 
     public String getTime() {

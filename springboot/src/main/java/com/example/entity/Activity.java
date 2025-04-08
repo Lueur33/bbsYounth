@@ -22,7 +22,15 @@ public class Activity {
     private Integer readCount;
     private String content;
     private String cover;
-    private Boolean isEnd;
+    private Boolean isEnd;//活动是否结束
+    private Boolean isSign;//活动是否报名
+    public void setIsSign(Boolean isSign) {
+        this.isSign=isSign;
+    }
+
+    public Boolean getIsSign() {
+        return this.isSign;
+    }
 
     public void setIsEnd(Boolean isEnd) {
         this.isEnd=isEnd;

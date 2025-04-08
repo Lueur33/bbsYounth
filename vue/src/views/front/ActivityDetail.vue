@@ -13,16 +13,17 @@
               {{ activity.descr }}
             </div>
             <div style="color: #666; margin-bottom: 10px"><i class="el-icon-date"></i> 时间 <span
-                style="margin-left: 5px">{{
-                activity.start
-              }} ~ {{ activity.end }}</span></div>
+                style="margin-left: 5px">{{activity.start}} ~ {{ activity.end }}</span></div>
             <div style="color: #666; margin-bottom: 10px"><i class="el-icon-location"></i> 地址
               <span style="margin-left: 5px" >{{ activity.address }}</span>
               <el-tag style="margin-left: 5px" type="primary" size="mini">{{ activity.form }}</el-tag>
             </div>
           </div>
           <div style="display: flex; align-items: center">
-            <el-button type="primary" size="medium">报 名</el-button>
+            <el-button type="primary" disabled v-if="activity.isEnd">已结束</el-button>
+            <el-button type="primary" v-if="!activity.isEnd && !activity.isSign" @click="sign()">报 名</el-button>
+            <el-button type="primary" v-if="!activity.isEnd && activity.isSign" disabled >已报名</el-button>
+
             <div style="text-align: right; flex: 1">
               <el-button type="danger">点赞 {{ activity.likesCount }}</el-button>
               <el-button type="warning">收藏 {{ activity.collectCount }}</el-button>
@@ -66,6 +67,15 @@ export default {
     this.load()
   },
   methods: {
+    sign(){
+      this.$request.get('/activitySign/add', {activityId:this.activityId}).then(res => {
+        if(res.code==='200'){
+          this.$message.success('报名成功')
+        }else{
+          this.$message.error(res.msg)
+        }
+      })
+    },
     load() {
       this.$request.get('/activity/selectById/' + this.activityId).then(res => {
         this.activity = res.data || {}
