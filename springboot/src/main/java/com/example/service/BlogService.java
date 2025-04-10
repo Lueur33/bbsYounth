@@ -106,8 +106,7 @@ public class BlogService {
         Collect userCollect=collectService.selectUserCollect(id,CollectModuleEnum.BLOG.getValue());
         blog.setUserCollect(userCollect != null);
         //更新博客浏览量
-        blog.setReadCount(blog.getReadCount()+1);
-        this.updateById(blog);
+
         return blog;
 
     }
@@ -162,5 +161,9 @@ public class BlogService {
         });
         return blogSet;
 
+    }
+
+    public void updateReadCount(Integer blogId) {
+        blogMapper.updateReadCount(blogId);
     }
 }

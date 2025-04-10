@@ -20,14 +20,15 @@
             </div>
           </div>
           <div style="display: flex; align-items: center">
-            <el-button type="primary" disabled v-if="activity.isEnd">已结束</el-button>
-            <el-button type="primary" v-if="!activity.isEnd && !activity.isSign" @click="sign()">报 名</el-button>
-            <el-button type="primary" v-if="!activity.isEnd && activity.isSign" disabled >已报名</el-button>
-
+            <el-button type="primary" disabled v-if="activity.isEnd" key="已结束">已结束</el-button>
+            <el-button type="primary" disabled v-else-if="activity.isSign" key="已报名">已报名</el-button>
+            <el-button type="primary" v-else @click="sign">报 名</el-button>
             <div style="text-align: right; flex: 1">
-              <el-button type="danger">点赞 {{ activity.likesCount }}</el-button>
-              <el-button type="warning">收藏 {{ activity.collectCount }}</el-button>
-              <el-button type="info">阅读量 {{ activity.readCount }}</el-button>
+              <el-button type="danger" @click="like" v-if="activity.isLike">已点赞 {{ activity.likesCount }}</el-button>
+              <el-button type="danger" @click="like" v-else>点赞 {{ activity.likesCount }}</el-button>
+              <el-button type="warning" @click="collect" v-if="activity.isCollect">已收藏 {{ activity.collectCount }}</el-button>
+              <el-button type="warning" @click="collect" v-else>收藏 {{ activity.collectCount }}</el-button>
+              <el-button type="info" >阅读量 {{ activity.readCount }}</el-button>
             </div>
           </div>
         </div>
@@ -65,8 +66,28 @@ export default {
   },
   created() {
     this.load()
+    this.$request.put('/activity/updateReadCount/'+this.activityId)
+
   },
   methods: {
+    like(){
+      this.$request.get('/likes/set', {fid:this.activityId,module:'活动'}).then(res => {
+        if(res.code==='200'){
+          this.$message.success('报名成功')
+        }else{
+          this.$message.error(res.msg)
+        }
+      })
+    },
+    collect(){
+      this.$request.get('/collect/set', {fid:this.activityId,module:'活动'}).then(res => {
+        if(res.code==='200'){
+          this.$message.success('报名成功')
+        }else{
+          this.$message.error(res.msg)
+        }
+      })
+    },
     sign(){
       this.$request.get('/activitySign/add', {activityId:this.activityId}).then(res => {
         if(res.code==='200'){

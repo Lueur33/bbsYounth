@@ -5,6 +5,24 @@ public class ActivitySign {
     private Integer userId;
     private Integer activityId;
     private String time;
+    private String activityName;
+    private String userName;
+
+    public String getActivityName() {
+        return activityName;
+    }
+
+    public void setActivityName(String activityName) {
+        this.activityName = activityName;
+    }
+
+    public String getUserName() {
+        return userName;
+    }
+
+    public void setUserName(String userName) {
+        this.userName = userName;
+    }
 
     public Integer getId() {
         return id;

@@ -3,6 +3,7 @@ package com.example.mapper;
 import com.example.entity.Blog;
 import org.apache.ibatis.annotations.Param;
 import org.apache.ibatis.annotations.Select;
+import org.apache.ibatis.annotations.Update;
 
 import javax.annotation.Resource;
 import java.util.List;
@@ -39,4 +40,6 @@ public interface BlogMapper {
 
     @Select("select * from blog where user_id=#{userId} ")
     List<Blog> selectUserBlog(Integer id);
+    @Update("update blog set read_count=read_count+1 where id=#{blogId}")
+    void updateReadCount(Integer blogId);
 }

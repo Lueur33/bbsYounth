@@ -105,6 +105,7 @@ export default {
   },
   created(){
     this.load()
+    this.$request.put('/blog/updateReadCount/'+this.blogId)
   },
   methods:{
     setLikes(){
@@ -127,13 +128,13 @@ export default {
       this.$request.get('/blog/selectById/'+this.blogId).then(res=>
       {
         this.blog=res.data || {}
-
         this.tagsArr=JSON.parse(this.blog.tags||'[]')
       })
       this.$request.get('/blog/selectRecommend/'+this.blogId).then(res=>
       {
         this.recommendList=res.data || []
       })
+
     }
   }
 }

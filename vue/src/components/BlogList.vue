@@ -61,7 +61,12 @@ export default {
   methods: {
     loadBlogs(pageNum) {
       if (pageNum) this.pageNum = pageNum
-      this.$request.get('/blog/selectPage', {
+      let url;
+      switch (this.type){
+        case 'user':url='/blog/selectUser';break;
+        default:url='/blog/selectPage'
+      }
+      this.$request.get(url, {
         params: {
           pageNum: this.pageNum,
           pageSize: this.pageSize,

@@ -24,6 +24,43 @@ public class Activity {
     private String cover;
     private Boolean isEnd;//活动是否结束
     private Boolean isSign;//活动是否报名
+    private Integer collectCount;
+    private Integer likesCount;
+    private Boolean isLike;
+    private Boolean isCollect;
+
+    public Boolean getisLike() {
+        return isLike;
+    }
+
+    public void setisLike(Boolean isLike) {
+        this.isLike = isLike;
+    }
+
+    public Boolean getCollect() {
+        return isCollect;
+    }
+
+    public void setisCollect(Boolean isCollect) {
+        this.isCollect = isCollect;
+    }
+
+    public Integer getCollectCount() {
+        return collectCount;
+    }
+
+    public void setCollectCount(Integer collectCount) {
+        this.collectCount = collectCount;
+    }
+
+    public Integer getLikesCount() {
+        return likesCount;
+    }
+
+    public void setLikesCount(Integer likesCount) {
+        this.likesCount = likesCount;
+    }
+
     public void setIsSign(Boolean isSign) {
         this.isSign=isSign;
     }

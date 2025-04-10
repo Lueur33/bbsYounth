@@ -1,6 +1,8 @@
 package com.example.service;
 
 import cn.hutool.core.date.DateUtil;
+import com.example.common.enums.CollectModuleEnum;
+import com.example.common.enums.LikesModuleEnum;
 import com.example.entity.*;
 import com.example.mapper.ActivityMapper;
 import com.example.utils.TokenUtils;
@@ -21,6 +23,12 @@ public class ActivityService {
 
     @Resource
     private ActivityMapper activityMapper;
+    @Resource
+    ActivitySignService activitySignService;
+    @Resource
+    LikesService likesService;
+    @Resource
+    CollectService collectService;
 
     /**
      * 新增
@@ -56,7 +64,17 @@ public class ActivityService {
      * 根据ID查询
      */
     public Activity selectById(Integer id) {
-        return activityMapper.selectById(id);
+        Activity activity=activityMapper.selectById(id);
+        this.setAct(activity,TokenUtils.getCurrentUser());
+        int likesCount=likesService.selectByFidAndModule(id, LikesModuleEnum.ACTIVITY.getValue());
+        int collectCount=collectService.selectByFidAndModule(id, CollectModuleEnum.ACTIVITY.getValue());
+        activity.setLikesCount(likesCount);
+        activity.setCollectCount(collectCount);
+        Likes likes = likesService.selectUserLikes(id, LikesModuleEnum.ACTIVITY.getValue());
+        activity.setisLike(likes!=null);
+        Collect collect = collectService.selectUserCollect(id, CollectModuleEnum.ACTIVITY.getValue());
+        activity.setisCollect(collect!=null);
+        return activity;
     }
 
     /**
@@ -74,10 +92,19 @@ public class ActivityService {
         List<Activity> list = activityMapper.selectAll(activity);
         PageInfo<Activity> pageInfo = PageInfo.of(list);
         List<Activity> activityList = pageInfo.getList();
+        Account currentUser = TokenUtils.getCurrentUser();
         for (Activity act : activityList) {
-            act.setIsEnd(DateUtil.parseDate(act.getEnd()).isBefore(new Date()));//活动截至时间在当前日期之前即活动结束
+            setAct(act,currentUser);
         }
         return pageInfo;
+    }
+    /**
+     *设置活动额外信息
+     */
+    private void setAct(Activity act,Account currentUser){
+        act.setIsEnd(DateUtil.parseDate(act.getEnd()).isBefore(new Date()));
+        ActivitySign activitySign=activitySignService.selectByActivityIdAndUserId(act.getId(),currentUser.getId());
+        act.setIsSign(activitySign != null);
     }
 
     /**
@@ -89,5 +116,8 @@ public class ActivityService {
                 .limit(2)
                 .collect(Collectors.toList());
         return activityList;
+    }
+    public void updateReadCount(Integer activityId) {
+        activityMapper.updateReadCount(activityId);
     }
 }

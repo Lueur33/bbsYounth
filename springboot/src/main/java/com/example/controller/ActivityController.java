@@ -26,6 +26,11 @@ public class ActivityController {
         activityService.add(activity);
         return Result.success();
     }
+    @PutMapping("/updateReadCount/{activityId}")
+    public Result updateReadCount(@PathVariable Integer activityId) {
+        activityService.updateReadCount(activityId);
+        return Result.success();
+    }
 
     /**
      * 删除

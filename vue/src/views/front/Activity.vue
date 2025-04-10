@@ -15,7 +15,7 @@
       </el-col>
     </el-row>
 
-    <div class="pagination" style="margin-top: 10px">
+    <div class="card" style="padding:10px">
       <el-pagination
           background
           @current-change="handleCurrentChange"
@@ -25,12 +25,15 @@
           :total="total">
       </el-pagination>
     </div>
+    <Footer/>
   </div>
 </template>
 
 <script>
+import Footer from "@/components/Footer";
 export default {
   name: "Activity",
+  components: {Footer},
   data() {
     return {
       tableData: [],  // 所有的数据
