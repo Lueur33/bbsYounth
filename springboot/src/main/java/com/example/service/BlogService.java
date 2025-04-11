@@ -13,6 +13,7 @@ import com.example.utils.TokenUtils;
 import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;
 import javax.annotation.Resource;
+import javax.management.relation.Role;
 import javax.print.attribute.standard.JobHoldUntil;
 
 import org.apache.el.parser.Token;
@@ -165,5 +166,13 @@ public class BlogService {
 
     public void updateReadCount(Integer blogId) {
         blogMapper.updateReadCount(blogId);
+    }
+
+    public PageInfo<Blog> selectUser(Blog blog, Integer pageNum, Integer pageSize) {
+        Account currentUser = TokenUtils.getCurrentUser();
+        if(RoleEnum.USER.name().equals(currentUser.getRole())){
+            blog.setUserId(currentUser.getId() );
+        }
+        return selectPage(blog,pageNum,pageSize);
     }
 }

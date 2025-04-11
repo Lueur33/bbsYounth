@@ -91,6 +91,16 @@ public class BlogController {
         return Result.success(page);
     }
     /**
+     * 分页查询当前用户博客
+     */
+    @GetMapping("/selectUser")
+    public Result selectUser(Blog blog,
+                             @RequestParam(defaultValue = "1") Integer pageNum,
+                             @RequestParam(defaultValue = "10") Integer pageSize) {
+        PageInfo<Blog> page = blogService.selectUser(blog, pageNum, pageSize);
+        return Result.success(page);
+    }
+    /**
      * 博客榜单
      */
     @GetMapping("/selectTop")

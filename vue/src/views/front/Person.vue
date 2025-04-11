@@ -2,11 +2,27 @@
   <div class="main-content" style="width: 55%">
     <el-tabs v-model="activeName" @tab-click="clickTab">
       <el-tab-pane label="个人资料" name="个人资料"><person-page/></el-tab-pane>
-      <el-tab-pane label="我的博客" name="我的博客"><person-page/></el-tab-pane>
-      <el-tab-pane label="我的活动" name="我的活动"><person-page/></el-tab-pane>
-      <el-tab-pane label="我的收藏" name="我的收藏"><person-page/></el-tab-pane>
-      <el-tab-pane label="我的点赞" name="我的点赞"><person-page/></el-tab-pane>
-      <el-tab-pane label="我的评论" name="我的评论"><person-page/></el-tab-pane>
+      <el-tab-pane label="我的博客" name="我的博客">
+        <div class="card"style="margin-bottom: 10px">
+          <el-button type="primary" @click="addBolg">发布新内容</el-button>
+        </div>
+        <blog-list type="user"/>
+      </el-tab-pane>
+      <el-tab-pane label="我的活动" name="我的活动">
+        <div class="card"style="margin-bottom: 10px">
+          <el-button type="primary" @click="addBolg">发布新内容</el-button>
+        </div>
+        <div class="card"></div>
+      </el-tab-pane>
+      <el-tab-pane label="我的收藏" name="我的收藏">
+        <div class="card"></div>
+      </el-tab-pane>
+      <el-tab-pane label="我的点赞" name="我的点赞">
+        <div class="card"></div>
+      </el-tab-pane>
+      <el-tab-pane label="我的评论" name="我的评论">
+        <div class="card"></div>
+      </el-tab-pane>
     </el-tabs>
     <Footer/>
   </div>
@@ -16,9 +32,11 @@
 <script>
 import Footer from "@/components/Footer";
 import PersonPage from "@/components/PersonPage";
+import BlogList from "@/components/BlogList";
 
 export default {
   components:{
+    BlogList,
     Footer,
     PersonPage
   },

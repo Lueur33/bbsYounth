@@ -40,7 +40,8 @@
 export default {
   name: "BlogList",
   props: {
-    categoryName: null
+    categoryName: null,
+    type:null
   },
   data() {
     return {
