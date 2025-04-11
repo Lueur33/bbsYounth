@@ -1,7 +1,9 @@
 <template>
 <div style="width: 50%;margin:5px auto">
+  <div class="card" style="margin-bottom: 5px">
+    <div style="font-weight: bold;font-size: 24px;">发表新博客/编辑新博客</div>
+  </div>
   <div class="card">
-    <div style="font-weight: bold;font-size: 24px;margin-bottom: 20px">发表新博客/编辑新博客</div>
     <el-form :model="form" label-width="100px" style="padding-right: 50px" :rules="rules" ref="formRef">
       <el-form-item label="标题" prop="title">
         <el-input v-model="form.title" placeholder="标题"></el-input>
@@ -40,6 +42,8 @@
       <el-form-item label="内容" prop="content">
         <div id="editor"></div>
       </el-form-item>
+
+      <div style="text-align:center"  ><el-button type="primary"size="medium" style="width:200px" @click="save">保   存</el-button></div>
     </el-form>
   </div>
 </div>
@@ -57,13 +61,15 @@ export default {
       user: JSON.parse(localStorage.getItem('xm-user') || '{}'),
       rule:{},
       tagsArr:[],
-      categories:[]
+      categories:[],
+      editor:null
     }
   },
-  created(){
+  mounted(){
     this.$request.get('/category/selectAll').then(res => {
       this.categoryList = res.data || []
     })
+    this.setRichText()
   },
   methods:{
     addBlog(){
@@ -81,8 +87,6 @@ export default {
           }).then(res => {
             if (res.code === '200') {  // 表示成功保存
               this.$message.success('保存成功')
-              this.load(1)
-              this.fromVisible = false
             } else {
               this.$message.error(res.msg)  // 弹出错误的信息
             }
@@ -105,6 +109,7 @@ export default {
         this.editor.config.uploadImgParams = {
           type: 'img',
         }
+        this.editor.config.zIndex=0
         this.editor.create()  // 创建
       })
     },
