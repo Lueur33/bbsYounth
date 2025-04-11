@@ -28,6 +28,15 @@ public class Activity {
     private Integer likesCount;
     private Boolean isLike;
     private Boolean isCollect;
+    private Integer userId;
+
+    public Integer getUserId() {
+        return userId;
+    }
+
+    public void setUserId(Integer userId) {
+        this.userId = userId;
+    }
 
     public Boolean getisLike() {
         return isLike;
@@ -37,7 +46,7 @@ public class Activity {
         this.isLike = isLike;
     }
 
-    public Boolean getCollect() {
+    public Boolean getisCollect() {
         return isCollect;
     }
 

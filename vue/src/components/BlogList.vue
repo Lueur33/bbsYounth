@@ -5,11 +5,13 @@
         <div style="flex: 1; width: 0">
           <a :href="'/front/blogDetail?blogId=' + item.id" target="_blank"><div class="blog-title">{{ item.title }}</div></a>
           <div class="line1" style="color: #666; margin-bottom: 10px; font-size: 13px">{{ item.descr }}</div>
-          <div style="display: flex">
+          <div style="display: flex;align-items: center">
             <div style="flex: 1; font-size: 13px">
               <span style="color: #666; margin-right: 20px"><i class="el-icon-user"></i> {{ item.userName }}</span>
               <span style="color: #666; margin-right: 20px"><i class="el-icon-eye"></i> {{ item.readCount }}</span>
               <span style="color: #666"><i class="el-icon-like"></i> {{ item.likesCount }}</span>
+              <span v-if="showOpt" style="margin-left: 40px;color:darkred;cursor:pointer "@click="del(item.id)"><i class="el-icon-delete"></i>删除</span>
+              <span v-if="showOpt" style="margin-left: 10px;color: #2A60C9;cursor:pointer" @click="editBlog(item.id)"><i class="el-icon-edit"></i>编辑</span>
             </div>
             <div style="width: fit-content">
               <el-tag v-for="item in JSON.parse(item.tags || '[]')" :key="item" type="primary" style="margin-right:5px">{{ item }}</el-tag>
@@ -49,6 +51,7 @@ export default {
       pageNum: 1,   // 当前的页码
       pageSize: 10,  // 每页显示的个数
       total: 0,
+      showOpt:false
     }
   },
   watch: {  // 监听数据变化  加载最新数据
@@ -60,6 +63,23 @@ export default {
     this.loadBlogs(1)
   },
   methods: {
+
+    editBlog(blogId){
+      window.open('/front/newBlog?blogId='+blogId)
+    },
+    del(id) {   // 单个删除
+      this.$confirm('您确定删除吗？', '确认删除', {type: "warning"}).then(response => {
+        this.$request.delete('/blog/delete/' + id).then(res => {
+          if (res.code === '200') {   // 表示操作成功
+            this.$message.success('操作成功')
+            this.loadBlogs(1)
+          } else {
+            this.$message.error(res.msg)  // 弹出错误的信息
+          }
+        })
+      }).catch(() => {
+      })
+    },
     loadBlogs(pageNum) {
       if (pageNum) this.pageNum = pageNum
       let url;

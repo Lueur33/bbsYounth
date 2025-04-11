@@ -6,20 +6,28 @@
         <div class="card"style="margin-bottom: 10px">
           <el-button type="primary" @click="addBlog">发布新内容</el-button>
         </div>
-        <blog-list type="user"/>
+        <blog-list type="user" :show-opt="true"/>
       </el-tab-pane>
       <el-tab-pane label="我的活动" name="我的活动">
-        <div class="card"style="margin-bottom: 10px"></div>
-        <div class="card"></div>
+        <activity-list type="user" :span="8" />
       </el-tab-pane>
       <el-tab-pane label="我的收藏" name="我的收藏">
-        <div class="card"></div>
+        <div class="card" style="padding:5px;display: flex">
+          <div class="category-btn" :class="{'active':collectCurrent==='博客'}">博客</div>
+          <div class="category-btn" :class="{'active':collectCurrent==='活动'}">活动</div>
+        </div>
       </el-tab-pane>
       <el-tab-pane label="我的点赞" name="我的点赞">
-        <div class="card"></div>
+        <div class="card" style="padding:5px;display: flex">
+          <div class="category-btn" :class="{'active':likeCurrent==='博客'}">博客</div>
+          <div class="category-btn" :class="{'active':likeCurrent==='活动'}">活动</div>
+        </div>
       </el-tab-pane>
       <el-tab-pane label="我的评论" name="我的评论">
-        <div class="card"></div>
+        <div class="card" style="padding:5px;display: flex">
+          <div class="category-btn" :class="{'active':commentCurrent==='博客'}">博客</div>
+          <div class="category-btn" :class="{'active':commentCurrent==='活动'}">活动</div>
+        </div>
       </el-tab-pane>
     </el-tabs>
     <Footer/>
@@ -31,9 +39,11 @@
 import Footer from "@/components/Footer";
 import PersonPage from "@/components/PersonPage";
 import BlogList from "@/components/BlogList";
+import ActivityList from "@/components/ActivityList";
 
 export default {
   components:{
+    ActivityList,
     BlogList,
     Footer,
     PersonPage
@@ -63,7 +73,11 @@ export default {
           { validator: validatePassword, required: true, trigger: 'blur' },
         ],
       },
-      activeName:'个人资料'
+      activeName:'个人资料',
+      likeCurrent:'博客',
+      collectCurrent:'博客',
+      commentCurrent:'博客'
+
     }
   },
   created() {
@@ -145,10 +159,20 @@ export default {
   text-align: center;
   border-radius: 50%;
 }
+.category-btn{
+  width: fit-content;
+  padding:5px 10px;
+  border-radius:5px;
+  cursor: pointer;
+}
 .avatar {
   width: 120px;
   height: 120px;
   display: block;
   border-radius: 50%;
+}
+.active{
+  background-color: #2656b5;
+  color: white;
 }
 </style>

@@ -3,6 +3,7 @@ package com.example.service;
 import cn.hutool.core.date.DateUtil;
 import com.example.common.enums.CollectModuleEnum;
 import com.example.common.enums.LikesModuleEnum;
+import com.example.common.enums.RoleEnum;
 import com.example.entity.*;
 import com.example.mapper.ActivityMapper;
 import com.example.utils.TokenUtils;
@@ -119,5 +120,20 @@ public class ActivityService {
     }
     public void updateReadCount(Integer activityId) {
         activityMapper.updateReadCount(activityId);
+    }
+    //查询用户报名的活动列表
+    public PageInfo<Activity> selectUser(Activity activity, Integer pageNum, Integer pageSize) {
+        Account currentUser = TokenUtils.getCurrentUser();
+        if(RoleEnum.USER.name().equals(currentUser.getRole())){
+            activity.setUserId(currentUser.getId());
+        }
+        PageHelper.startPage(pageNum, pageSize);
+        List<Activity> list = activityMapper.selectUser(activity);
+        PageInfo<Activity> pageInfo = PageInfo.of(list);
+        List<Activity> activityList = pageInfo.getList();
+        for (Activity act : activityList) {
+            setAct(act,currentUser);
+        }
+        return pageInfo;
     }
 }

@@ -71,27 +71,30 @@ export default {
   },
   methods: {
     like(){
-      this.$request.get('/likes/set', {fid:this.activityId,module:'活动'}).then(res => {
+      this.$request.post('/likes/set', {fid:this.activityId,module:'活动'}).then(res => {
         if(res.code==='200'){
-          this.$message.success('报名成功')
+          this.$message.success('操作成功')
+          this.load()
         }else{
           this.$message.error(res.msg)
         }
       })
     },
     collect(){
-      this.$request.get('/collect/set', {fid:this.activityId,module:'活动'}).then(res => {
+      this.$request.post('/collect/set', {fid:this.activityId,module:'活动'}).then(res => {
         if(res.code==='200'){
-          this.$message.success('报名成功')
+          this.$message.success('操作成功')
+          this.load()
         }else{
           this.$message.error(res.msg)
         }
       })
     },
     sign(){
-      this.$request.get('/activitySign/add', {activityId:this.activityId}).then(res => {
+      this.$request.post('/activitySign/add', {activityId:this.activityId}).then(res => {
         if(res.code==='200'){
           this.$message.success('报名成功')
+          this.load()
         }else{
           this.$message.error(res.msg)
         }

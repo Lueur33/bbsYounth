@@ -37,4 +37,6 @@ public interface ActivityMapper {
     List<Activity> selectAll(Activity activity);
     @Update("update activity set read_count=read_count+1 where id=#{activityId}")
     void updateReadCount(Integer activityId);
+
+    List<Activity> selectUser(Activity activity);
 }

@@ -1,5 +1,7 @@
 package com.example.entity;
 
+import cn.hutool.core.util.StrUtil;
+
 import java.io.Serializable;
 
 /**
@@ -44,7 +46,7 @@ public class Notice implements Serializable {
     }
 
     public String getTime() {
-        return time;
+        return StrUtil.isBlankIfStr(time) ? null : time.split(" ")[0];
     }
 
     public void setTime(String time) {

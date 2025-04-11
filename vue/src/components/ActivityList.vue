@@ -2,7 +2,7 @@
   <div>
     <el-row :gutter="10">
       <el-col :span="span" v-for="item in tableData" :key="item.id">
-        <div class="card" style="margin-bottom: 10px" @click="goDetail(item.id)">
+        <div class="card" style="margin-bottom: 10px;cursor:pointer" @click="goDetail(item.id)">
           <img :src="item.cover" alt="" style="width: 100%; height: 150px; border-radius: 5px">
           <div style="margin: 10px 0; font-weight: bold">{{ item.name }}</div>
           <div style="display: flex; align-items: center">
@@ -52,7 +52,12 @@ export default {
   },
   methods: {
     goDetail(id) {
-      window.open('/front/activityDetail?activityId=' + id)
+      this.$router.push({
+        path: '/front/activityDetail',
+        query: {
+          activityId: id
+        }
+      })
     },
     load(pageNum) {  // 分页查询
       if (pageNum) this.pageNum = pageNum
