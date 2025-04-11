@@ -4,14 +4,12 @@
       <el-tab-pane label="个人资料" name="个人资料"><person-page/></el-tab-pane>
       <el-tab-pane label="我的博客" name="我的博客">
         <div class="card"style="margin-bottom: 10px">
-          <el-button type="primary" @click="addBolg">发布新内容</el-button>
+          <el-button type="primary" @click="addBlog">发布新内容</el-button>
         </div>
         <blog-list type="user"/>
       </el-tab-pane>
       <el-tab-pane label="我的活动" name="我的活动">
-        <div class="card"style="margin-bottom: 10px">
-          <el-button type="primary" @click="addBolg">发布新内容</el-button>
-        </div>
+        <div class="card"style="margin-bottom: 10px"></div>
         <div class="card"></div>
       </el-tab-pane>
       <el-tab-pane label="我的收藏" name="我的收藏">
@@ -72,6 +70,9 @@ export default {
 
   },
   methods: {
+    addBlog(){
+      window.open('/front/newBlog')
+    },
     clickTab(tab){
       console.log(tab)
     },
