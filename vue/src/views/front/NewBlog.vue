@@ -1,7 +1,7 @@
 <template>
   <div style="width: 50%;margin:5px auto">
     <div class="card" style="margin-bottom: 5px">
-      <div style="font-weight: bold;font-size: 24px;">发表新博客/编辑新博客</div>
+      <div style="font-weight: bold;font-size: 24px;">发表新内容/编辑新内容</div>
     </div>
     <div class="card">
       <el-form :model="form" label-width="100px" style="padding-right: 50px" :rules="rules" ref="formRef">

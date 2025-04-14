@@ -2,7 +2,7 @@
   <div class="main-content" style="width: 55%">
     <el-tabs v-model="activeName" @tab-click="clickTab">
       <el-tab-pane label="个人资料" name="个人资料"><person-page/></el-tab-pane>
-      <el-tab-pane label="我的博客" name="我的博客">
+      <el-tab-pane label="我的文章" name="我的文章">
         <div class="card"style="margin-bottom: 10px">
           <el-button type="primary" @click="addBlog">发布新内容</el-button>
         </div>
