@@ -91,22 +91,50 @@ export default {
     save() {   // 保存按钮触发的逻辑  它会触发新增或者更新
       this.$refs.formRef.validate((valid) => {
         if (valid) {
-          this.form.tags = JSON.stringify(this.tagsArr)  // 把json数组转换成json字符串存到数据库
-          this.form.content = this.editor.txt.html()
-          console.log(Array.isArray(this.form))
+          // 获取富文本内容并执行深度空内容检测
+          const editorContent = this.editor.txt.html()
+          //标题必填校验
+          if(this.title===null){
+            this.$message.error('标题不能为空')
+            return // 阻断后续操作
+          }
+        //分类必选校验
+          if(!this.form.categoryId){
+            this.$message.error('请选择分类类别')
+            return // 阻断后续操作
+          }
+          // 新增内容有效性校验（支持纯文本/HTML空内容识别）
+          if (this.isEmptyContent(editorContent)) {
+            this.$message.error('内容不能为空')
+            return // 阻断后续操作
+          }
+          // 数据预处理
+          this.form.tags = JSON.stringify(this.tagsArr)
+          this.form.content = editorContent
+          // 提交请求逻辑
           this.$request({
             url: this.form.id ? '/blog/update' : '/blog/add',
             method: this.form.id ? 'PUT' : 'POST',
             data: this.form
           }).then(res => {
-            if (res.code === '200') {  // 表示成功保存
-              this.$message.success('保存成功')
-            } else {
-              this.$message.error(res.msg)  // 弹出错误的信息
-            }
+            res.code === '200' ?
+                this.$message.success('保存成功') :
+                this.$message.error(res.msg)
           })
         }
       })
+    },
+
+    // 深度检测富文本空内容（过滤HTML标签和空白字符）
+    isEmptyContent(html) {
+      const tempDiv = document.createElement('div')
+      tempDiv.innerHTML = html
+      // 提取纯文本并移除首尾空白
+      const textContent = (tempDiv.textContent || tempDiv.innerText || '')
+          .trim()
+          .replace(/\u200B/g, '') // 过滤零宽字符
+      // 检测有效内容长度
+      return textContent.length === 0
     },
     handleCoverSuccess(res) {
       this.form.cover = res.data

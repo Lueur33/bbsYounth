@@ -93,10 +93,8 @@
 
 
     <delete id="deleteById">
-        select
-            *
-        from blog
-        where id = #{id}
+        delete from blog
+        where  id = #{id}
     </delete>
 
     <insert id="insert" parameterType="com.example.entity.Blog" useGeneratedKeys="true" keyProperty="id">
