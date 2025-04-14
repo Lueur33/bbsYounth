@@ -34,8 +34,9 @@
             <el-option value="学生互助"></el-option>
             <el-option value="活动宣传"></el-option>
             <el-option value="失物招领"></el-option>
-            <el-option value="就业创业"></el-option>
-            <el-option value="温理之声"></el-option>
+<!--            <el-option value="就业创业"></el-option>-->
+<!--            <el-option value="温理之声"></el-option>-->
+            <el-option value="新生报道"></el-option>
             <el-option value="实事典例"></el-option>
           </el-select>
         </el-form-item>
@@ -63,14 +64,15 @@ export default {
       user: JSON.parse(localStorage.getItem('xm-user') || '{}'),
       rule: {},
       tagsArr: [],
-      categories: [],
+      categoryList: [],
       editor: null,
       blogId: this.$route.query.blogId
     }
   },
   mounted() {
     this.$request.get('/category/selectAll').then(res => {
-      this.categoryList = res.data || []
+      this.categoryList = res.data.filter(item=> !['就业创业','温理之声'].includes(item.name)) || []
+      console.log(this.categoryList)
     })
     if (this.blogId) {
       this.$request.get('/blog/selectById/' + this.blogId).then(res => {

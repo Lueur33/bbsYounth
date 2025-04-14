@@ -67,8 +67,13 @@ export default {
         callback()
       }
     }
+
+    const userInfo = JSON.parse(localStorage.getItem('xm-user') || '{}')
+
+    userInfo.password = undefined
+
     return {
-      user: JSON.parse(localStorage.getItem('xm-user') || '{}'),
+      user: userInfo,
       dialogVisible: false,
 
       rules: {

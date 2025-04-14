@@ -13,20 +13,32 @@
       </el-tab-pane>
       <el-tab-pane label="我的收藏" name="我的收藏">
         <div class="card" style="padding:5px;display: flex">
-          <div class="category-btn" :class="{'active':collectCurrent==='博客'}">博客</div>
-          <div class="category-btn" :class="{'active':collectCurrent==='活动'}">活动</div>
+          <div class="category-btn" :class="{'active':collectCurrent==='博客'}" @click="collectCurrent='博客'">博客</div>
+          <div class="category-btn" :class="{'active':collectCurrent==='活动'}" @click="collectCurrent='活动'">活动</div>
+        </div>
+        <div style="margin-top: 10px">
+          <blog-list v-if="collectCurrent==='博客'" type="collect"/>
+          <activity-list v-if="collectCurrent==='活动'" type="collect" :span="8"/>
         </div>
       </el-tab-pane>
       <el-tab-pane label="我的点赞" name="我的点赞">
         <div class="card" style="padding:5px;display: flex">
-          <div class="category-btn" :class="{'active':likeCurrent==='博客'}">博客</div>
-          <div class="category-btn" :class="{'active':likeCurrent==='活动'}">活动</div>
+          <div class="category-btn" :class="{'active':likeCurrent==='博客'}"  @click="likeCurrent='博客'">博客</div>
+          <div class="category-btn" :class="{'active':likeCurrent==='活动'}"  @click="likeCurrent='活动'">活动</div>
+        </div>
+        <div style="margin-top: 10px">
+          <blog-list v-if="likeCurrent==='博客'" type="like"/>
+          <activity-list v-if="likeCurrent==='活动'" type="like" :span="8"/>
         </div>
       </el-tab-pane>
       <el-tab-pane label="我的评论" name="我的评论">
         <div class="card" style="padding:5px;display: flex">
-          <div class="category-btn" :class="{'active':commentCurrent==='博客'}">博客</div>
-          <div class="category-btn" :class="{'active':commentCurrent==='活动'}">活动</div>
+          <div class="category-btn" :class="{'active':commentCurrent==='博客'}" @click="commentCurrent='博客'">博客</div>
+          <div class="category-btn" :class="{'active':commentCurrent==='活动'}" @click="commentCurrent='活动'">活动</div>
+        </div>
+        <div style="margin-top: 10px">
+          <blog-list v-if="commentCurrent==='博客'" type="comment"/>
+          <activity-list v-if="commentCurrent==='活动'" type="comment" :span="8"/>
         </div>
       </el-tab-pane>
     </el-tabs>
@@ -173,6 +185,6 @@ export default {
 }
 .active{
   background-color: #2656b5;
-  color: white;
+  color: white !important;
 }
 </style>

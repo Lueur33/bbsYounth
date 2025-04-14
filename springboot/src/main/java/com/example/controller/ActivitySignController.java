@@ -31,6 +31,14 @@ public class ActivitySignController {
         activitySignService.deleteById(id);
         return Result.success();
     }
+    /**
+     * 删除用户报名信息
+     */
+    @DeleteMapping("/delete/{actId}/{userId}")
+    public Result deleteByActivityIdAndUserId(@PathVariable Integer actId,@PathVariable Integer userId) {
+        activitySignService.deleteByActivityIdAndUserId(actId,userId);
+        return Result.success();
+    }
 
     /**
      * 批量删除

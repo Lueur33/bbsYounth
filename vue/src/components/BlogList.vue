@@ -10,8 +10,8 @@
               <span style="color: #666; margin-right: 20px"><i class="el-icon-user"></i> {{ item.userName }}</span>
               <span style="color: #666; margin-right: 20px"><i class="el-icon-eye"></i> {{ item.readCount }}</span>
               <span style="color: #666"><i class="el-icon-like"></i> {{ item.likesCount }}</span>
-              <span v-if="showOpt" style="margin-left: 40px;color:darkred;cursor:pointer "@click="del(item.id)"><i class="el-icon-delete"></i>删除</span>
-              <span v-if="showOpt" style="margin-left: 10px;color: #2A60C9;cursor:pointer" @click="editBlog(item.id)"><i class="el-icon-edit"></i>编辑</span>
+              <span v-if="item.showOpt" style="margin-left: 40px;color:darkred;cursor:pointer "@click="del(item.id)"><i class="el-icon-delete"></i>删除</span>
+              <span v-if="item.showOpt" style="margin-left: 10px;color: #2A60C9;cursor:pointer" @click="editBlog(item.id)"><i class="el-icon-edit"></i>编辑</span>
             </div>
             <div style="width: fit-content">
               <el-tag v-for="item in JSON.parse(item.tags || '[]')" :key="item" type="primary" style="margin-right:5px">{{ item }}</el-tag>
@@ -22,7 +22,7 @@
           <img style="width: 100%; height: 80px; border-radius: 5px" :src="item.cover" alt="">
         </div>
       </div>
-      <div v-if="total === 0" style="padding: 20px 0; text-align: center; font-size: 16px; color: #666">暂无数据</div>
+      <div class="card" v-if="total === 0" style="padding: 20px 0; text-align: center; font-size: 16px; color: #666">暂无数据</div>
       <div style="margin-top: 10px" v-if="total">
         <el-pagination
             background
@@ -51,7 +51,6 @@ export default {
       pageNum: 1,   // 当前的页码
       pageSize: 10,  // 每页显示的个数
       total: 0,
-      showOpt:false
     }
   },
   watch: {  // 监听数据变化  加载最新数据
@@ -85,6 +84,9 @@ export default {
       let url;
       switch (this.type){
         case 'user':url='/blog/selectUser';break;
+        case 'like':url='/blog/selectLike';break;
+        case 'collect':url='/blog/selectCollect';break;
+        case 'comment':url='/blog/selectComment';break;
         default:url='/blog/selectPage'
       }
       this.$request.get(url, {
@@ -95,7 +97,10 @@ export default {
           title: this.$route.query.title
         }
       }).then(res => {
-        this.tableData = res.data?.list
+        this.tableData = res.data?.list.map(item=>({
+          ...item,
+          showOpt: item.userId === JSON.parse(localStorage.getItem('xm-user') || '{}')?.id
+        }))
         this.total = res.data?.total
       })
     },

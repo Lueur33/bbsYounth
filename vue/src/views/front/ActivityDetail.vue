@@ -21,7 +21,7 @@
           </div>
           <div style="display: flex; align-items: center">
             <el-button type="primary" disabled v-if="activity.isEnd" key="已结束">已结束</el-button>
-            <el-button type="primary" disabled v-else-if="activity.isSign" key="已报名">已报名</el-button>
+            <el-button type="primary" v-else-if="activity.isSign" key="取消报名" @click="del()">取消报名</el-button>
             <el-button type="primary" v-else @click="sign">报 名</el-button>
             <div style="text-align: right; flex: 1">
               <el-button type="danger" @click="like" v-if="activity.isLike">已点赞 {{ activity.likesCount }}</el-button>
@@ -70,6 +70,20 @@ export default {
 
   },
   methods: {
+    del() {   // 单个删除
+      this.$confirm('您确定取消报名吗？', '确认取消报名', {type: "warning"}).then(response => {
+        const userId = JSON.parse(localStorage.getItem('xm-user') || '{}')?.id
+        this.$request.delete('/activitySign/delete/' + this.activityId+'/'+userId).then(res => {
+          if (res.code === '200') {   // 表示操作成功
+            this.$message.success('取消成功')
+            this.load(1)
+          } else {
+            this.$message.error(res.msg)  // 弹出错误的信息
+          }
+        })
+      }).catch(() => {
+      })
+    },
     like(){
       this.$request.post('/likes/set', {fid:this.activityId,module:'活动'}).then(res => {
         if(res.code==='200'){

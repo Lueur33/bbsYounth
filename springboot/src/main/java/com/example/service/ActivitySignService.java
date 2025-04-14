@@ -44,7 +44,10 @@ public class ActivitySignService {
     public void deleteById(Integer id) {
         activitySignMapper.deleteById(id);
     }
-
+    public void deleteByActivityIdAndUserId(Integer actId, Integer userId) {
+         ActivitySign activitySign=activitySignMapper.selectByActivityIdAndUserId(actId, userId);
+         activitySignMapper.deleteById(activitySign.getId());
+    }
     public void deleteBatch(List<Integer> ids) {
         for (Integer id : ids) {
             this.deleteById(id);

@@ -16,9 +16,13 @@
           </el-menu>
         </div>
       </div>
+
       <div>
         <el-input style="width:260px;margin-right:10px" placeholder="请输入关键字搜索" v-model="title"></el-input>
         <el-button type="success" @click="goSearch">搜 索</el-button>
+      </div>
+      <div>
+        <el-button style="margin-left:10px" @click="addBlog">发表新内容</el-button>
       </div>
       <div class="front-header-right">
         <div v-if="!user.username">
@@ -68,6 +72,9 @@ export default {
     this.loadNotice()
   },
   methods: {
+    addBlog(){
+      window.open('/front/newBlog')
+    },
     goSearch(){
       window.open('/front/search?title='+this.title)
     },
